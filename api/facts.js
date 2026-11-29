@@ -14,15 +14,16 @@ const DAILY_LIMIT = parseInt(process.env.DAILY_LIVE_LIMIT || "60", 10);
 
 const FLAVORS = {
   useless: "Useless but Interesting (trivia with zero practical value that people love to repeat)",
+  straight: "The Straight Facts (boring but true: plain, solid, useful basics stated simply, with no hype or exaggeration; the hosts can joke that it's boring, but the fact itself must be accurate and worth knowing)",
   extraordinary: "Extraordinary (far beyond the ordinary: amazing feats and extremes)",
   incredible: "Incredible (hard to believe, but true)",
+  amazing: "Amazing (makes people say wow: impressive, delightful, true facts that are fun to share)",
   unusual: "Unusual (rare, odd, out of the ordinary)",
   weird: "Weird (strange, quirky, makes you laugh or squint)",
   surprising: "Surprising (the opposite of what most people would guess)",
   mindblowing: "Mind-Blowing (makes you stop and rethink something)",
   funny: "Funny (genuinely amusing, but still a real documented fact)",
   littleknown: "Little-Known (true and documented, but almost nobody has heard it)",
-  record: "Record-Breaking (biggest, smallest, fastest, oldest, first: documented records)",
   mysterious: "Mysterious (real, documented things science still can't fully explain; say clearly what IS known and what isn't)",
   myth: "Myth-Busting (a popular belief that is false, and the real fact; put the false belief in \"myth\")",
   accidental: "Accidental Discoveries (things discovered or invented by accident, documented)"
@@ -65,9 +66,7 @@ CONTENT RULES:
 
 OUTPUT: After your research, reply with ONLY a JSON object wrapped in <json> and </json> tags, in the exact shape the user message asks for.`;
 
-const levelText = lvl => lvl === "family"
-  ? `READING LEVEL = FAMILY: written so a 9-year-old and a grandparent both enjoy it. Short sentences, everyday words, one accurate comparison when it helps. Fun never changes the facts.`
-  : `READING LEVEL = GROWN-UP: clear and precise, with numbers, names and context. Witty but not cutesy.`;
+const levelText = () => `READING LEVEL = EVERYONE: written so a 9-year-old, a parent and a grandparent all enjoy it. Clear, everyday words with the real names and numbers that make a fact interesting. One accurate comparison when it helps. Witty, never cutesy. Fun never changes the facts.`;
 const sourcesShape = `"sources": [{"title": "Publisher: page title", "url": "https://..."}]`;
 const clean = s => String(s || "").replace(/<\/?cite\b[^>]*>/gi, "").replace(/<\/?[a-z_]+:?[a-z_]*\b[^>]*>/gi, "").replace(/\*\*/g, "").replace(/[ \t]{2,}/g, " ").trim();
 const clip = (s, n) => clean(s).slice(0, n);
